@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlucoBox - Aktualizacja oprogramowania</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js"></script>
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: sans-serif;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+    h1 { color: #fff; font-size: 28px; }
+    h2 { color: #5db8ff; font-size: 20px; margin-top: 32px; }
+    li { margin-bottom: 10px; }
+    .warn {
+      background: #222;
+      border-left: 4px solid #f2b705;
+      padding: 14px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    esp-web-install-button {
+      display: block;
+      margin: 24px 0;
+    }
+    button[slot="activate"] {
+      width: 100%;
+      font-size: 22px;
+      padding: 18px;
+      border-radius: 10px;
+      border: none;
+      background: #2d7dd2;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button[slot="activate"]:active { background: #1f5c9c; }
+    a { color: #5db8ff; }
+  </style>
+</head>
+<body>
+  <h1>GlucoBox &mdash; Aktualizacja oprogramowania</h1>
+
+  <p>Ta strona pozwala zaktualizować oprogramowanie Twojego GlucoBoksa bezpośrednio z przeglądarki, bez instalowania żadnych dodatkowych programów.</p>
+
+  <div class="warn">
+    <b>Wymagania przed rozpoczęciem:</b>
+    <ul>
+      <li>Przeglądarka <b>Google Chrome</b> lub <b>Microsoft Edge</b> na komputerze (Safari i Firefox nie obsługują tej funkcji).</li>
+      <li>Kabel USB podłączający GlucoBox do komputera.</li>
+    </ul>
+  </div>
+
+  <h2>Jak zaktualizować</h2>
+  <ol>
+    <li>Podłącz GlucoBox do komputera kablem USB.</li>
+    <li>Kliknij przycisk poniżej.</li>
+    <li>Z listy portów wybierz ten, który pojawił się po podłączeniu urządzenia, i kliknij "Połącz" (Connect).</li>
+    <li>Kliknij "Zainstaluj" (Install) i poczekaj, aż pasek postępu dojdzie do końca.</li>
+    <li>Po zakończeniu urządzenie uruchomi się ponownie z nową wersją oprogramowania.</li>
+  </ol>
+
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">Zaktualizuj GlucoBox</button>
+    <span slot="unsupported">Niestety Twoja przeglądarka nie obsługuje tej funkcji. Otwórz tę stronę w Google Chrome lub Microsoft Edge.</span>
+    <span slot="not-allowed">Ta strona musi być otwarta przez połączenie szyfrowane (https), żeby aktualizacja zadziałała.</span>
+  </esp-web-install-button>
+
+  <p style="color:#999; font-size:14px;">Jeśli po podłączeniu urządzenia nie widzisz go na liście portów, sprawdź czy w systemie zainstalowany jest sterownik USB-UART (CP2102 lub CH340, w zależności od płytki).</p>
+</body>
+</html>
